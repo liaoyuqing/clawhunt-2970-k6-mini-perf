@@ -1,0 +1,15 @@
+GATE SELF-PROOF: threshold failure -> non-zero k6 exit code
+=============================================================
+Purpose: demonstrate that when a threshold is NOT met, k6 exits non-zero.
+Method : injected a slow home endpoint via env MOCK_DELAY_HOME_MS=1200 (1.2s)
+         on the bundled mock server, then ran a short 5 VU / 15s load.
+Command: k6.exe run -e VUS=5 -e DURATION=15s k6/script.js
+Observed thresholds:
+  http_req_duration            x p(95)<800   p(95)=1.2s   (FAILED, home slow)
+  http_req_duration{api:home}  x p(95)<800   p(95)=1.22s  (FAILED)
+  http_req_failed              v rate<0.005  rate=0.00%   (passed)
+
+RESULT: k6 process exit code = 99  (non-zero => CI gate blocks the build)
+
+The full console capture is gate-fail-console.txt; the machine summary is
+gate-fail-summary.json in this same directory.
