@@ -1,0 +1,43 @@
+{
+  "per_api": [
+    {
+      "api": "home",
+      "requests": 9505,
+      "p95_ms": 17.63,
+      "error_rate_pct": 0.0
+    },
+    {
+      "api": "resources",
+      "requests": 9505,
+      "p95_ms": 17.84,
+      "error_rate_pct": 0.0
+    },
+    {
+      "api": "demand",
+      "requests": 9505,
+      "p95_ms": 17.6,
+      "error_rate_pct": 0.0
+    },
+    {
+      "api": "activity",
+      "requests": 9505,
+      "p95_ms": 17.8,
+      "error_rate_pct": 0.0
+    },
+    {
+      "api": "profile",
+      "requests": 9505,
+      "p95_ms": 17.69,
+      "error_rate_pct": 0.0
+    }
+  ],
+  "overall": {
+    "p95_ms": 17.72,
+    "error_rate_pct": 0.0,
+    "checks_passes": 142575,
+    "checks_fails": 0,
+    "iterations": 9505,
+    "http_reqs": 47525,
+    "vus_max": 20
+  }
+}

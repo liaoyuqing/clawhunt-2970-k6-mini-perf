@@ -91,7 +91,12 @@ k6 run --summary-export results/summary.json -e VUS=20 -e DURATION=30s k6/script
 
 ## 4. 结果文件与关键数字（本地演示 20 VU / 30s 实跑）
 
-结果文件：[`results/summary.json`](results/summary.json)；控制台完整输出：[`results/console-output.txt`](results/console-output.txt)。
+结果文件：[`results/summary.json`](results/summary.json)；控制台完整输出：[`results/console-output.txt`](results/console-output.txt)；
+逐接口汇总（由 summary.json 解析）：[`results/per-api-metrics.json`](results/per-api-metrics.json)。
+
+> 下表的逐接口数字由 `scripts/summarize.py` 直接从 `results/summary.json` 解析得到，可复跑核对：
+> `python scripts/summarize.py results/summary.json --json results/per-api-metrics.json`。
+> k6 的 `--summary-export` 会把带标签的指标记录为独立键（如 `http_req_duration{api:home}`），因此逐接口 P95 与错误率可从导出文件直接取得。
 
 本次实跑（`VUS=20 DURATION=30s`，接口桩默认 12ms 延迟）：
 
@@ -163,7 +168,8 @@ k6 进程以非零退出码结束（本例 `99`），从而阻断流水线。
 │  └─ main.py
 ├─ k6/
 │  └─ script.js          压测脚本（options.thresholds / 5 个 api tag / 登录态 / BASE_URL）
-├─ results/              一次真实运行的结果（summary.json + 控制台输出）
+├─ results/              一次真实运行的结果（summary.json + per-api-metrics.json + 控制台输出）
+├─ scripts/summarize.py  从 summary.json 解析逐接口 P95/错误率并输出表格/JSON
 ├─ docs/checks/          阈值门禁自证（不达标非零退出的控制台+摘要）
 ├─ tests/                pytest：5 类接口 200 且字段齐全
 ├─ requirements.txt
